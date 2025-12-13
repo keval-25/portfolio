@@ -1,10 +1,12 @@
 package com.keval.portfolio.dto;
 
 import lombok.Builder;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Builder
+@Component
 public class UserDTO {
 
     private Long id;
