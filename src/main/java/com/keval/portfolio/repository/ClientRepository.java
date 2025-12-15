@@ -15,6 +15,6 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
     @Query(value="SELECT * FROM T_CLI_MASTER", nativeQuery=true)
     public List<Client> getAllClients();
 
-    @Query(value="SELECT * FROM T_CLI_MASTER WHERE emn=:emn", nativeQuery=true)
+    @Query("SELECT c FROM Client c LEFT JOIN FETCH c.userList where c.emn = :emn")
     public Optional<Client> getClientByEmn(@Param("emn") String emn);
 }

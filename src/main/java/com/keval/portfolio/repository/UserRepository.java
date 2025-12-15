@@ -15,6 +15,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query(value="SELECT * FROM T_USR_MASTER", nativeQuery=true)
     public List<User> getAllUsers();
 
-    @Query(value="SELECT * FROM T_USR_MASTER WHERE email=:email", nativeQuery=true)
+    @Query("SELECT u FROM User u LEFT JOIN FETCH u.clientList where u.email = :email")
     public Optional<User> getUserByEmail(@Param("email") String email);
 }

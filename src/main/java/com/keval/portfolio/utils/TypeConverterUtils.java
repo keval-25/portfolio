@@ -143,7 +143,7 @@ public class TypeConverterUtils {
                 .email(userDTO.getEmail())
                 .password(userDTO.getPassword())
                 .userName(userDTO.getUserName())
-                .clientList(clientListDtoToModel(userDTO.getClientList()))
+                .clientList(null)
                 .build();
     }
 
@@ -156,7 +156,12 @@ public class TypeConverterUtils {
                 .email(user.getEmail())
                 .password(user.getPassword())
                 .userName(user.getUserName())
-                .clientList(clientListModelToDto(user.getClientList()))
+                .clientList(
+                        Optional.ofNullable(user.getClientList())
+                                .filter(list -> !list.isEmpty())
+                                .map(this::clientListModelToDto)
+                                .orElse(null)
+                )
                 .build();
     }
 
@@ -168,7 +173,12 @@ public class TypeConverterUtils {
                 .id(clientDTO.getId())
                 .description(clientDTO.getDescription())
                 .emn(clientDTO.getEmn())
-                .userList(userListDtoToModel(clientDTO.getUserList()))
+                .userList(
+                        Optional.ofNullable(clientDTO.getUserList())
+                                .filter(list -> !list.isEmpty())
+                                .map(this::userListDtoToModel)
+                                .orElse(null)
+                )
                 .build();
     }
 
@@ -180,7 +190,12 @@ public class TypeConverterUtils {
                 .id(client.getId())
                 .description(client.getDescription())
                 .emn(client.getEmn())
-                .userList(userListModelToDto(client.getUserList()))
+                .userList(
+                        Optional.ofNullable(client.getUserList())
+                                .filter(list -> !list.isEmpty())
+                                .map(this::userListModelToDto)
+                                .orElse(null)
+                )
                 .build();
     }
 

@@ -9,6 +9,7 @@ import com.keval.portfolio.utils.TypeConverterUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -24,7 +25,8 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public List<ClientDTO> getAllClients() {
 
-        List<ClientDTO> clientDtoList = typeConverterUtils.clientListModelToDto(clientRepository.getAllClients());
+        List<Client> clientList = clientRepository.getAllClients();
+        List<ClientDTO> clientDtoList = typeConverterUtils.clientListModelToDto(clientList);
         return clientDtoList;
     }
 
@@ -42,7 +44,7 @@ public class ClientServiceImpl implements ClientService {
         String response = "";
         try{
             clientRepository.save(typeConverterUtils.dtoToModel(clientDTO));
-            response = "Client SAved Successfully!!!!!";
+            response = "Client Saved Successfully!!!!!";
         }
         catch(Exception e){
             response = "Error Saving Client : "+e.getLocalizedMessage();
@@ -56,7 +58,11 @@ public class ClientServiceImpl implements ClientService {
         String response = "";
 
         try{
-            clientRepository.saveAll(typeConverterUtils.clientListDtoToModel(clientDtoList));
+            List<Client> listOfClient = new ArrayList<>();
+            for(ClientDTO clientDTO : clientDtoList){
+                listOfClient.add(typeConverterUtils.dtoToModel(clientDTO));
+            }
+            clientRepository.saveAll(listOfClient);
             response = "Client Batch Saved Successfully!!!!!";
         }
         catch(Exception e){

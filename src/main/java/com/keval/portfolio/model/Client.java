@@ -21,7 +21,7 @@ public class Client {
     @Column(name="emn")
     private String emn;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name="T_CLI_USR_CHILD",
             joinColumns = @JoinColumn(name="clientId"),
